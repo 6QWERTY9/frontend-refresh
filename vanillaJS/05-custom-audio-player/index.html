@@ -6,6 +6,75 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <div class="container">
+        <main class="player_wrapper">
+            <audio id="default_player"></audio>
+            <div class="ui_player">
+                <div class="vinyl_wrapper">
+                    <img src="" alt="Обложка трека" class="vinyl_cover">
+                </div>
+
+                <div class="control_panel_wrapper">
+                    <div class="information">
+                        <h2 class="title"></h2>
+                        <p class="author"></p>
+                    </div>
+                    <div class="progress_bar_wrapper">
+                        <span class="current_time"></span>
+                        <div class="progress_bar">
+                            <div class="line">
+                                <span class="circle"></span>
+                            </div>
+                        </div>
+                        <span class="total_time"></span>
+                    </div>
+                    <div class="control_panel">
+                        <div class="control_btns">
+                            <button type="button" aria-label="Предыдущий трек" class="btn prev_track">
+                                <svg class="icon svg_prev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/><path d="M3 20V4"/></svg>
+                            </button>
+                            <button type="button" aria-label="Воспроизвести" class="btn play">
+                                <svg class="icon svg_play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+                                <svg class="icon svg_pause" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>
+                            </button>
+                            <button type="button" aria-label="Следующий трек" class="btn next_track">
+                                <svg class="icon svg_next" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v16"/><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg>
+                            </button>
+                        </div>
+                        <div class="control_volume">
+                            <button type="button" class="btn unmute">
+                                <svg class="icon svg_unmute" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+                                <svg class="icon svg_mute" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"/><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></svg>
+                            </button>
+                            <div>
+                                <div class="volume_progress_bar">
+                                    <div class="line">
+                                        <span class="circle"></span>
+                                    </div>
+                                </div>
+                                <span class="volume_progress_text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ui_playlist">
+                <button type="button" class="chevron_down_btn">
+                    <svg class="icon svg_chevron_down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    <span class="playlist_counts"></span>
+                </button>
+
+                <div class="playlist">
+                    <ul id="playlist">
+                        <li class="track_card">
+                            <span class="track_card_number"></span>
+                            <h3 class="track_card_title"></h3>
+                            <span class="track_card_duration"></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
 </body>
 </html>
