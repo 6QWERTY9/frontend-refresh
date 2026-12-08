@@ -1,0 +1,30 @@
+:root {
+
+    /*фоны и стекло*/
+    --bg-page: #030305;
+    --bg-glow-1: #1E1B4B; --bg-glow-2: #27272A;
+
+    --glass-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 40%, rgba(0, 0, 0, 0.65) 100%);
+    --glass-blur: 24px;
+
+    /**/
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    --glass-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
+
+    /**/
+    --text-primary: #FFFFFF;
+    --text-secondary: #8E8E93;
+
+    --accent-color: #FFFFFF;
+    --accent-glow: rgba(255, 255, 255, 0.35);
+
+    --track-bg: rgba(255, 255, 255, 0.12);
+
+    /**/
+    --vinyl-rim: #08080A;
+    --card-width: 760px;
+    --card-radius: 24px;
+
+    --transition-fast: 0.2s ease;
+}
