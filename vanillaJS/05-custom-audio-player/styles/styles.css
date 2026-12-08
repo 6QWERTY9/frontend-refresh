@@ -28,3 +28,536 @@
 
     --transition-fast: 0.2s ease;
 }
+
+body {
+    overflow: hidden;
+}
+
+/* container styles */
+.container {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(circle at center, var(--bg-glow-1), var(--bg-page) 70%);
+
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, sans-serif;
+
+}
+
+
+/* player_wrapper styles */
+.player_wrapper {
+    width: 100%;
+    max-width: var(--card-width);
+
+    border-radius: var(--card-radius);
+    overflow: hidden;
+
+
+    background: var(--glass-surface), rgba(10, 10, 14, 0.85);
+
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+
+    border: 1px solid (var(--glass-border));
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+
+/* ui player styles */
+.ui_player {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 32px;
+}
+
+.vinyl_wrapper {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+}
+
+.vinyl_wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    z-index: 2;
+    pointer-events: none;
+    background: 
+        /* 1. Яркий овальный блик в верхней половине (эффект глянцевой линзы) */
+        radial-gradient(
+        ellipse 70% 42% at 50% 22%,
+        rgba(255, 255, 255, 0.55) 0%,
+        rgba(255, 255, 255, 0.15) 65%,
+        rgba(255, 255, 255, 0) 72%
+        ),
+        /* 2. Мягкий нижний отблеск от стола */
+        radial-gradient(
+        ellipse 60% 25% at 50% 92%,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(255, 255, 255, 0) 70%
+        );
+    box-shadow:
+        /* Острая верхняя световая грань */
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        /* Внутренняя тень по краям для сферического объема */
+        inset 0 -4px 10px rgba(0, 0, 0, 0.8),
+        inset 0 0 15px rgba(0, 0, 0, 0.6),
+        /* Падающая тень под пластинкой */
+        0 12px 25px rgba(0, 0, 0, 0.85);
+}
+
+
+.vinyl_wrapper::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    z-index: 3;
+    background: var(--bg-page);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.vinyl_cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    /* Делаем сам обод с концентрическими виниловыми дорожками */
+    padding: 22px;
+    background: repeating-radial-gradient(
+        circle at center,
+        #08080a 0px,
+        #08080a 2px,
+        #141419 3px,
+        #08080a 4px
+    );
+    filter: brightness(0.85) contrast(1.1);
+    animation: spin 14s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinyl_cover.is-playing {
+    animation-play-state: running;
+}
+
+
+.control_panel_wrapper {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+/* information block styles */
+.title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.author {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+
+/* progress_bar styles */
+
+.progress_bar_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.current_time, .total_time {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.progress_bar {
+    flex: 1;
+
+    height: 16px;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+    cursor: pointer;
+}
+
+.progress_bar::before {
+    content: '';
+
+    position: absolute;
+
+    left: 0; right: 0;
+
+    height: 4px;
+
+    border-radius: 99px;
+
+    background: var(--track-bg);
+}
+
+.progress_bar .line {
+    position: relative;
+    z-index: 1;
+
+    width: 35%;
+    height: 4px;
+    background: var(--accent-color);
+
+    border-radius: 99px;
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.progress_bar .circle {
+    position: absolute;
+    right: 0; top: 50%;
+    transform: translate(50%, -50%) scale(0);
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 0 8px var(--accent-glow);
+    opacity: 0;
+    transition: var(--transition-fast);
+}
+
+.progress_bar:hover .circle {
+    opacity: 1;
+    transform: translate(50%, -50%) scale(1);
+}
+
+/* control panel styles */
+
+.control_panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.control_btns {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Глянцевые 3D-кнопки в стиле линзы */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    cursor: pointer;
+    background:
+        radial-gradient(
+        ellipse 70% 45% at 50% 20%,
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(255, 255, 255, 0.08) 65%,
+        rgba(255, 255, 255, 0) 72%
+        ),
+        rgba(15, 15, 20, 0.9);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.6),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.8),
+        0 6px 15px rgba(0, 0, 0, 0.6);
+    transition: var(--transition-fast);
+}
+
+.btn:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.8),
+        0 0 15px var(--accent-glow);
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn.play {
+    width: 52px;
+    height: 52px;
+}
+
+/* Размеры и переключение иконок */
+.icon {
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+
+.btn.play .icon {
+    width: 22px;
+    height: 22px;
+}
+
+.svg_play {
+    transform: translateX(1px); /* Оптическое выравнивание треугольника по центру */
+}
+
+.svg_pause,
+.svg_mute {
+    display: none;
+}
+
+/* Классы состояний для JS */
+.btn.play.is-playing .svg_play {
+    display: none;
+}
+
+.btn.play.is-playing .svg_pause {
+    display: block;
+}
+
+.btn.unmute.is-muted .svg_unmute {
+    display: none;
+}
+
+.btn.unmute.is-muted .svg_mute {
+    display: block;
+}
+
+/* Блок громкости */
+.control_volume {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control_volume > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.volume_progress_bar {
+    width: 80px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.volume_progress_bar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--track-bg);
+}
+
+.volume_progress_bar .line {
+    position: relative;
+    z-index: 1;
+    height: 4px;
+    width: 80%;
+    background: var(--accent-color);
+    border-radius: 99px;
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.volume_progress_bar .circle {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translate(50%, -50%) scale(0);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    opacity: 0;
+    transition: var(--transition-fast);
+}
+
+.volume_progress_bar:hover .circle {
+    opacity: 1;
+    transform: translate(50%, -50%) scale(1);
+}
+
+.volume_progress_text {
+    font-size: 12px;
+    color: var(--text-secondary);
+    min-width: 32px;
+    font-variant-numeric: tabular-nums;
+}
+
+
+
+/* playlist styles */
+
+.ui_playlist {
+    border-top: 1px solid var(--glass-border);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Кнопка-переключатель аккордеона во всю ширину */
+.chevron_down_btn {
+    width: 100%;
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.chevron_down_btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Плавный поворот стрелки при открытии */
+.svg_chevron_down {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+}
+
+.ui_playlist.is-open .svg_chevron_down {
+    transform: rotate(180deg);
+}
+
+/* Плавное раскрытие списка через CSS Grid */
+.playlist {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+}
+
+.ui_playlist.is-open .playlist {
+    grid-template-rows: 1fr;
+}
+
+#playlist {
+    overflow: hidden;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Карточка отдельного трека в списке */
+.track_card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.track_card:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.track_card_number {
+    font-size: 12px;
+    color: var(--text-secondary);
+    min-width: 24px;
+    font-variant-numeric: tabular-nums;
+}
+
+.track_card_title {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track_card_duration {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Активный играющий трек в плейлисте */
+.track_card.active {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.track_card.active .track_card_number,
+.track_card.active .track_card_title {
+    color: var(--accent-color);
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* keyframes */
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
