@@ -1,1 +1,884 @@
 
+/* base styles */
+body {
+    height: 100vh;
+
+    font-family: var(--font-main);
+    color: var(--text-primary);
+    background: var(--bg-base);
+    
+    overflow: hidden;
+}
+
+.app_bg, .app_bg_overlay {
+    position: fixed;
+    inset: 0;
+}
+
+.app_bg {
+    background-image: url('../assets/images/bg-forest.webp');
+
+    background-size: cover;
+    background-position: center;
+
+    z-index: -2;
+    transition: background-image 0.4s ease;
+}
+
+.app_bg_overlay {
+    z-index: -1;
+
+    background: var(--bg-overlay);
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+
+    display: grid;
+
+    grid-template-columns: 1fr 350px;
+
+    transition: grid-template-columns 0.35s ease;
+}
+
+.container.is_sidebar_hidden {
+    grid-template-columns: 1fr 0px;
+}
+
+/* work zone style */
+
+.main {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 30px;
+}
+
+.current_task {
+    width: max-content;
+
+
+
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    
+
+    box-shadow: 
+        0 15px 30px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.3);
+        
+
+    border-radius: var(--radius-pill);
+
+    font-size: var(--fs-small);
+    display: flex;
+    
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+
+    padding: 8px 16px;
+
+    font-size: var(--fs-small);
+    color: var(--text-secondary);
+}
+
+.current_task::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    padding: 1px;
+    background: linear-gradient(
+        180deg, 
+        rgba(255, 255, 255, 0.45) 0%, 
+        rgba(255, 255, 255, 0.1) 50%, 
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+#current_task_name {
+    color: var(--text-primary);
+    opacity: 0.8;
+    font-weight: 500;
+}
+
+.indicator {
+    width: 8px; height: 8px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-current);
+    box-shadow: 0 0 8px var(--accent-current);
+}
+
+.current_task_close_btn {
+    width: 20px; height: 20px;
+    padding-top: 5px;
+    
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0;
+    padding: 0;
+}
+
+.close_icon {
+    stroke: var(--text-secondary);
+}
+
+.current_task_close_btn:hover .close_icon {
+    stroke: var(--text-primary);
+}
+
+/* timer styles */
+.timer {
+    width: 340px;
+    height: 340px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.timer_decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.tick {
+    width: 2px;
+    height: 14px;
+    background: var(--text-primary);
+    border-radius: 2px;
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform-origin: 50% 170px;
+    transition: background-color 0.3s ease;
+}
+
+.tick.is_passed {
+    background: var(--text-muted);
+}
+
+.timer_text_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 1;
+}
+
+#timer_mode {
+    font-size: var(--fs-base);
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.timer_time {
+    font-family: var(--font-mono);
+    font-size: var(--fs-timer);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* main btns */
+
+/* Панель управления под таймером */
+.control_panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.main_btns {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-main);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+/* Главная кнопка Старт / Пауза */
+.start_btn {
+    padding: 14px 32px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-current);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    box-shadow: 0 8px 24px var(--glow-current);
+}
+
+.start_btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+/* Состояние паузы (когда таймер запущен) */
+.start_btn.is_running {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--accent-current);
+    box-shadow: none;
+}
+
+/* Иконки внутри кнопки Старт/Пауза (если используются) */
+.pause_icon {
+    display: none;
+}
+
+.start_btn.is_running .play_icon {
+    display: none;
+}
+
+.start_btn.is_running .pause_icon {
+    display: block;
+}
+
+/* Кнопка сброса и нижний ряд кнопок-иконок */
+.reset_btn,
+.settings_btn .btn {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-btn);
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+}
+
+.reset_btn {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-pill);
+}
+
+.reset_btn:hover,
+.settings_btn .btn:hover {
+    background: var(--bg-glass-hover);
+    transform: translateY(-2px);
+}
+
+.settings_btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Иконки внутри кнопок */
+.icon {
+    width: 20px;
+    height: 20px;
+    stroke: var(--text-primary);
+    flex-shrink: 0;
+}
+
+/* Переключение иконки звука */
+.volume_mute_icon {
+    display: none;
+}
+
+.volume_btn.is_muted .volume_unmute_icon {
+    display: none;
+}
+
+.volume_btn.is_muted .volume_mute_icon {
+    display: block;
+    stroke: var(--text-secondary);
+}
+
+/* Мгновенные всплывающие подсказки */
+[data-tooltip] {
+    position: relative;
+}
+
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(17, 20, 28, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-glass);
+
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 10;
+}
+
+[data-tooltip]:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+
+/* side bar styles */
+
+.side_bar {
+    height: 100vh;
+    padding: 24px;
+    background: var(--bg-sidebar);
+    border-left: 1px solid var(--border-glass);
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: padding 0.35s ease, opacity 0.25s ease;
+}
+
+.container.is_sidebar_hidden .side_bar {
+    padding-left: 0;
+    padding-right: 0;
+    opacity: 0;
+    border-left: none;
+}
+
+/* Общий каркас для карточек в сайдбаре */
+.card {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-card);
+    padding: 18px 20px;
+}
+
+.card_title {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+}
+
+/* Карточка статистики за день */
+.statistics {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.statistics_time {
+    font-family: var(--font-mono);
+    font-size: var(--fs-stat);
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+#statistics_hours, #statistics_minutes {
+    color: var(--accent-work);
+}
+
+/* Карточка задач (Today) */
+.todo {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.side_bar_todo_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.open_modal_to_add_task_btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.open_modal_to_add_task_btn:hover {
+    background: var(--bg-glass-hover);
+    transform: translateY(-1px);
+}
+
+.open_modal_to_add_task_btn .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.todo_list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Карточка одной задачи */
+.todo_card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-btn);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.todo_card:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Активная выбранная задача */
+.todo_card.is_active {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--accent-current);
+}
+
+.todo_checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-current);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.todo_card_text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.todo_card_name {
+    font-size: var(--fs-base);
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Выполненная задача */
+.todo_card.is_completed .todo_card_name {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* Счётчик помодоро-огоньков */
+.pomodoro_counts_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 14px;
+}
+
+.pomodoro_counts_icon {
+    width: 14px;
+    height: 14px;
+    stroke: var(--accent-current);
+    fill: var(--accent-current);
+}
+
+/* Кнопка удаления задачи */
+.todo_delete_btn {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    opacity: 0;
+    padding: 4px;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.todo_card:hover .todo_delete_btn {
+    opacity: 1;
+}
+
+.todo_delete_btn:hover {
+    color: var(--accent-work);
+}
+
+.todo_delete_btn .icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* Карточка истории сессий */
+.history {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history_list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.history_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    font-size: var(--fs-small);
+}
+
+.history_item_info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.history_item_name {
+    color: var(--text-primary);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history_item_time {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.history_item_duration {
+    font-family: var(--font-mono);
+    color: var(--accent-current);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+/* Тонкий кастомный скроллбар для списков */
+.todo_list::-webkit-scrollbar,
+.history_list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.todo_list::-webkit-scrollbar-thumb,
+.history_list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+/* modal styles */
+
+/* Язычок сворачивания сайдбара */
+.side_bar_btn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 28px;
+    height: 56px;
+    border-radius: 12px 0 0 12px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-right: none;
+
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease, width 0.2s ease;
+    z-index: 5;
+}
+
+.side_bar_btn:hover {
+    width: 34px;
+    background: var(--bg-glass-hover);
+    color: var(--text-primary);
+}
+
+.side_bar_btn .icon {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.35s ease;
+}
+
+.container.is_sidebar_hidden .side_bar_btn .icon {
+    transform: rotate(180deg);
+}
+
+/* Модальные окна (оверлей и карточка) */
+.modal_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 13, 18, 0.72);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.modal_overlay.is_open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal_card {
+    width: 420px;
+    padding: 24px;
+    border-radius: var(--radius-card);
+    background: rgba(20, 24, 34, 0.92);
+    border: 1px solid var(--border-glass);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    transform: translateY(12px) scale(0.97);
+    transition: transform 0.25s ease;
+}
+
+.modal_overlay.is_open .modal_card {
+    transform: translateY(0) scale(1);
+}
+
+.modal_card_sm {
+    width: 360px;
+}
+
+.modal_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal_title {
+    font-size: var(--fs-title);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.modal_close_btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal_close_btn:hover {
+    background: var(--bg-glass-hover);
+    color: var(--text-primary);
+}
+
+/* Форма добавления задачи */
+.add_task_form {
+    display: flex;
+    gap: 10px;
+}
+
+.modal_input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: var(--radius-btn);
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: var(--fs-base);
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.modal_input:focus {
+    border-color: var(--accent-current);
+}
+
+.submit_task_btn {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-btn);
+    background: var(--accent-current);
+    flex-shrink: 0;
+}
+
+.submit_task_btn:hover {
+    filter: brightness(1.1);
+}
+
+/* Секции настроек таймера */
+.modal_section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal_label {
+    font-size: var(--fs-small);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Капсульный переключатель режимов */
+.mode_switcher {
+    display: flex;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+}
+
+.mode_btn {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-main);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mode_btn:hover {
+    color: var(--text-primary);
+}
+
+.mode_btn.active {
+    background: var(--accent-current);
+    color: var(--text-primary);
+    box-shadow: 0 2px 10px var(--glow-current);
+}
+
+/* Сетка ввода минут */
+.duration_inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.input_group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.input_group .modal_input {
+    font-family: var(--font-mono);
+    text-align: center;
+}
+
+/* Футер модалки настроек */
+.modal_footer {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.test_sound_btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: var(--radius-btn);
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    font-size: var(--fs-small);
+    font-weight: 500;
+}
+
+.test_sound_btn:hover {
+    background: var(--bg-glass-hover);
+}
+
+.save_settings_btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: var(--radius-btn);
+    background: var(--accent-current);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    box-shadow: 0 4px 16px var(--glow-current);
+}
+
+.save_settings_btn:hover {
+    filter: brightness(1.08);
+}
+
+
+
+
+
+
+
+
+
