@@ -91,6 +91,11 @@ body {
     color: var(--text-secondary);
 }
 
+.current_task.is_hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
 .current_task::before {
     content: "";
     position: absolute;
@@ -523,8 +528,8 @@ body {
 .pomodoro_counts_icon {
     width: 14px;
     height: 14px;
-    stroke: var(--accent-current);
-    fill: var(--accent-current);
+    stroke: var(--accent-work);
+    fill: var(--accent-work);
 }
 
 /* Кнопка удаления задачи */
@@ -601,7 +606,7 @@ body {
 
 .history_item_duration {
     font-family: var(--font-mono);
-    color: var(--accent-current);
+    color: var(--accent-work);
     font-weight: 600;
     flex-shrink: 0;
 }
@@ -654,6 +659,12 @@ body {
     width: 18px;
     height: 18px;
     transition: transform 0.35s ease;
+}
+
+.side_bar_btn[data-tooltip]::after {
+    left: auto;
+    right: 8px;
+    transform: translateX(0%) translateY(-4px);
 }
 
 .container.is_sidebar_hidden .side_bar_btn .icon {

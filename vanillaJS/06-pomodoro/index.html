@@ -11,6 +11,10 @@
     <link rel="stylesheet" href="./styles/vars.css">
     <link rel="stylesheet" href="./styles/reset.css">
     <link rel="stylesheet" href="./styles/styles.css">
+
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+    
+    <script type="module" src="./js/main.js" defer></script>
     <title>ChronoTick - Таймер фокусировки</title>
 </head>
 <body>
@@ -19,7 +23,7 @@
         <div class="app_bg_overlay"></div>
 
         <main class="main">
-            <div class="current_task">
+            <div class="current_task" id="current_task">
                 <div class="indicator">
 
                 </div>
@@ -73,7 +77,7 @@
                 </div>
             </div>
 
-            <button type="button" class="side_bar_btn open" id="side_bar_btn">
+            <button type="button" class="side_bar_btn open" id="side_bar_btn" data-tooltip="Свернуть панель" aria-label="Свернуть панель">
                 <svg class="icon side_bar_btn_icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
             </button>
         </main>
@@ -97,22 +101,7 @@
                 <ul id="todo_list" class="todo_list">
                     
                     <li class="todo_card">
-                        <div class="todo_card_status">
-                            <input type="checkbox" class="todo_checkbox">
-                            <div class="todo_status"></div>
-                        </div>
-                        <div class="todo_card_text">
-                            <h4 class="todo_card_name">Изучить обход графов (DFS)</h4>
-                            <div class="pomodoro_counts_wrapper">
-                                <svg class="icon pomodoro_counts_icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
-                                <svg class="icon pomodoro_counts_icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
-                                <svg class="icon pomodoro_counts_icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
-                                <svg class="icon pomodoro_counts_icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
-                            </div>
-                        </div>
-                        <button type="button" class="todo_delete_btn" aria-label="Удалить задачу">
-                            <svg aria-hidden="true" class="icon" xmlns="http://w3.org" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-                        </button>
+                        
                     </li>
                 </ul>
             </div>
