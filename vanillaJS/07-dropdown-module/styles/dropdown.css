@@ -1,0 +1,235 @@
+.dropdown {
+    --dd-trigger-bg: #121316;
+    --dd-menu-bg: #2c2d30;
+
+    --dd-option-hover: rgba(255, 255, 255, 0.08);
+
+    --dd-text-main-color: #f4f4f5;
+    --dd-text-muted: #8e929b;
+
+    --dd-focus-ring: #60a5fa;
+
+    --dd-checkbox-bg: #e4e4e7;
+    --dd-checkbox-check: #18181b;
+
+    --dd-radius: 10px;
+
+    --dd-transition: 0.2s ease;
+
+    --dd-option-selected: rgba(255, 255, 255, 0.12);
+
+    position: relative;
+    width: 260px;
+    user-select: none;
+}
+
+/* style for dropdown_trigger */
+
+.dropdown_trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 16px;
+
+    background: var(--dd-trigger-bg);
+    
+    color: var(--dd-text-main-color);
+    font-size: 14px;
+    font-weight: 500;
+
+    border: 1px solid transparent;
+    border-radius: var(--dd-radius);
+
+    cursor: pointer;
+
+    transition: border-color var(--dd-transition), box-shadow var(--dd-transition);
+}
+
+.dropdown_trigger:focus-visible, .dropdown.is_open .dropdown_trigger {
+    outline: none;
+
+    border-color: var(--dd-focus-ring);
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
+}
+
+.dropdown_value {
+    flex: 1;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dropdown_arrow {
+    display: flex;
+    align-items: center;
+
+    color: var(--dd-text-muted); 
+    transition: transform var(--dd-transition);
+}
+
+.dropdown_arrow_icon {
+    width: 16px;
+    height: 16px;
+}
+
+.dropdown.is_open .dropdown_arrow {
+    transform: rotate(180deg);
+}
+
+/* style for dropdown_prefix just text */
+
+.dropdown_prefix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ------ */
+
+/* style for dropdown_prefix with svg*/
+
+.dropdown_prefix .icon {
+
+    width: 16px; 
+    height: 16px; 
+    color: var(--dd-text-muted);
+}
+
+/* ------ */
+
+/* style for dropdown_prefix with avatar*/
+
+.dropdown_avatar {
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+/* ------ */
+
+/* style for dropdown_prefix with color fill */
+
+.dropdown_swatch {
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+
+    background-color: var(--swatch-color);
+}
+
+/* ------ */
+
+
+/* style for dropdown_menu */
+
+.dropdown_menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+
+    background: var(--dd-menu-bg);
+    border-radius: var(--dd-radius);
+
+    padding: 8px;
+
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+
+    max-height: 260px;
+
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    pointer-events: none;
+
+    transition: opacity var(--dd-transition), transform var(--dd-transition);
+}
+
+.dropdown.is_open .dropdown_menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+
+/* style for dropdown_option with color fill */
+
+.dropdown_option {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+    color: var(--dd-text-main-color);
+
+    cursor: pointer;
+
+    transition: background-color 0.15s ease;
+
+    outline: none;
+}
+
+.dropdown_option:hover, .dropdown_option.is_focused {
+    background: var(--dd-option-hover);
+}
+
+.dropdown_option.is_selected:not(:has(.dropdown_checkbox))  {
+    background: var(--dd-option-selected);
+}
+
+
+.dropdown_checkbox {
+    width: 16px;
+    height: 16px;
+
+    border-radius: 4px;
+
+    background-color: var(--dd-checkbox-bg);
+    flex-shrink: 0;
+
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropdown_checkbox::after {
+    content: '';
+
+    width: 4px;
+    height: 8px;
+
+    border-right: 2px solid var(--dd-checkbox-check);
+    border-bottom: 2px solid var(--dd-checkbox-check);
+
+    transform: rotate(45deg) translate(-1px, -1px); 
+    opacity: 0; 
+    transition: opacity 0.15s ease;
+}
+
+.dropdown_option.is_selected .dropdown_checkbox::after {
+    opacity: 1;
+}
+
+/* ------ */
+
+
+/* ------ */
+

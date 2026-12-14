@@ -49,3 +49,13 @@ a {
     text-decoration: none;
     color: inherit;
 }
+
+body {
+    font-family: var(--main-font);
+    background-color: var(--main-bg);
+
+    min-height: 100vh;
+    padding: 48px 24px;
+
+    -webkit-font-smoothing: antialiased;
+}
