@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <link rel="stylesheet" href="./styles/vars.css">
     <link rel="stylesheet" href="./styles/reset.css">
+
+    <link rel="stylesheet" href="./styles/tabs.css">
+    <link rel="stylesheet" href="./styles/accordion.css">
 
     <link rel="stylesheet" href="./styles/styles.css">
 
@@ -14,6 +17,96 @@
     <title>Tabs to accordion</title>
 </head>
 <body>
-    
+    <main class="demo_grid">
+        <div class="tabs" data-variant="solid">
+            <div class="tabs_list" role="tablist">
+                <button class="tabs_trigger is_active" type="button" role="tab" aria-selected="true" tabindex="0">Обзор</button>
+                <button class="tabs_trigger" type="button" role="tab" aria-selected="false" tabindex="-1">Доступность</button>
+                <button class="tabs_trigger" type="button" role="tab" aria-selected="false" tabindex="-1">Кастомизация</button>
+            </div>
+
+            <div class="tabs_panels">
+                <div class="tabs_panel is_active" role="tabpanel" tabindex="0">
+                    <h3>Архитектура модуля</h3>
+                    <p>
+                        Компонент построен на чистом JavaScript без внешних библиотек. Состояние активной вкладки изолировано в замыкании, что позволяет размещать любое количество независимых переключателей на одной странице.
+                    </p>
+                </div>
+                <div class="tabs_panel " role="tabpanel" tabindex="-1" hidden>
+                    <h3>
+                        Навигация с клавиатуры
+                    </h3>
+                    <p>
+                        Поддерживается переключение вкладок стрелками влево и вправо, переход к первой и последней вкладке через Home и End, а также полная синхронизация ARIA-атрибутов.
+                    </p>
+                </div>
+                <div class="tabs_panel " role="tabpanel" tabindex="-1" hidden>
+                    <h3>Гибкие стили</h3>
+
+                    <p>
+                        Внешний вид легко настраивается через локальные CSS-переменные и готовые варианты оформления solid, outline и filled без изменения исходного кода.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion">
+            <div class="accordion_item is_open">
+                <button type="button" class="accordion_trigger" aria-expanded="true">
+                    <span class="accordion_title">
+                        Записываются ли живые сессии и вебинары?
+                    </span>
+
+                    <span class="accordion_arrow" aria-hidden="true">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                </button>
+                <div class="accordion_panel">
+                    <div class="accordion_content">
+                        <p>
+                            Да, запись каждого занятия автоматически сохраняется в личном кабинете через час после окончания эфира. Доступ к материалам остаётся открытым на протяжении 12 месяцев.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion_item ">
+                <button type="button" class="accordion_trigger" aria-expanded="false">
+                    <span class="accordion_title">
+                        Что делать, если я пропущу неделю обучения?
+                    </span>
+
+                    <span class="accordion_arrow" aria-hidden="true">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                </button>
+                <div class="accordion_panel">
+                    <div class="accordion_content">
+                        <p>
+                            Все практические задания и конспекты доступны в свободном темпе. Вы сможете догнать программу в удобное время и сдать работы на проверку наставнику без штрафов.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion_item ">
+                <button type="button" class="accordion_trigger" aria-expanded="false">
+                    <span class="accordion_title">
+                        Можно ли использовать компонент в коммерческих проектах?
+                    </span>
+
+                    <span class="accordion_arrow" aria-hidden="true">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                </button>
+                <div class="accordion_panel">
+                    <div class="accordion_content">
+                        <p>
+                            Конечно, модуль написан на нативных ES-модулях без зависимостей, легко интегрируется в любую вёрстку и поддерживает кастомизацию через CSS-переменные.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
 </body>
 </html>

@@ -1,0 +1,127 @@
+/* styles and local vars for .accordion*/
+.accordion {
+    --acc-bg: #0e1118;
+    --acc-bg-open:  #141822;
+    --acc-border:  rgba(255, 255, 255, 0.12);
+    --acc-border-active:  rgba(51, 195, 240, 0.6);
+    --acc-text:  #f4f4f5;
+    --acc-text-muted:  #8e95a5;
+    --acc-radius:  12px;
+    --acc-transition:  0.25s ease;
+
+    max-width: 520px;
+    width: 100%;
+
+    background-color: var(--acc-bg);
+    border: 1px solid var(--acc-border);
+    border-radius: var(--acc-radius);
+
+    overflow: hidden;
+}
+/* --- */
+
+
+/* basic accordion section styles */
+.accordion_item:not(:last-child) {
+    border-bottom: 1px solid var(--acc-border);
+    transition: background-color var(--acc-transition), border-color var(--acc-transition);
+}
+/* --- */
+
+
+/* openend accordion section styles */
+.accordion_item.is_open {
+    background-color: var(--acc-bg-open);
+    box-shadow: inset 0 0 0 1px var(--acc-border-active);
+}
+
+.accordion_item:first-child.is_open {
+    border-radius: var(--acc-radius) var(--acc-radius) 0 0;
+}
+
+.accordion_item:last-child.is_open {
+    border-radius: 0 0 var(--acc-radius) var(--acc-radius);
+}
+/* --- */
+
+
+/* button style */
+.accordion_trigger {
+    width: 100%;
+    background: transparent;
+    border: none;
+    text-align: left;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--acc-text);
+
+    cursor: pointer;
+
+    padding: 18px 20px;
+}
+
+.accordion_trigger:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.accordion_item.is_open .accordion_trigger {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.accordion_trigger:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px rgba(51, 195, 240, 0.35);
+}
+
+.accordion_arrow {
+    display: inline-flex;
+    align-items: center;
+    color: var(--acc-text-muted);
+
+    flex-shrink: 0;
+
+    transition: transform var(--acc-transition), color var(--acc-transition);
+}
+
+.accordion_arrow .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.accordion_item.is_open .accordion_arrow {
+    transform: rotate(180deg);
+    color: var(--acc-text);
+}
+/* --- */
+
+
+/* Smooth content reveal */
+.accordion_panel {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    transition: grid-template-rows var(--acc-transition);
+}
+
+.accordion_item.is_open .accordion_panel {
+    grid-template-rows: 1fr;
+}
+
+.accordion_content {
+    overflow: hidden;
+}
+
+.accordion_content p {
+    padding: 14px 20px 18px;
+
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--acc-text-muted);
+}
+/* --- */

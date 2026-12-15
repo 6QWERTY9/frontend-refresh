@@ -1,0 +1,173 @@
+/* styles and local vars for .tabs*/
+.tabs {
+    --tabs-bg: #0c0f16;
+    --tabs-bg-filled: #2c384b;
+    --tabs-panel-bg: #11151f;
+
+    --tabs-accent: #33c3f0;
+    --tabs-accent-text: #09111e;
+
+    --tabs-text: #f4f4f5;
+    --tabs-text-muted: #64748b;
+
+    --tabs-border: rgba(255, 255, 255, 0.12);
+
+    --tabs-pill-radius: 9999px;
+    --tabs-panel-radius: 14px;
+
+    --tab-transition: 0.2s ease;
+
+    max-width: 520px;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+/* --- */
+
+/* styles for .tabs_list*/
+
+.tabs_list {
+    display: flex;
+    align-items: center;
+
+    background-color: var(--tabs-bg);
+
+    border: 1px solid var(--tabs-border);
+    border-radius: var(--tabs-pill-radius);
+
+    padding: 3px;
+}
+
+/* --- */
+
+/* styles for .tabs_trigger */
+
+.tabs_trigger {
+    background: transparent;
+    border: 1px solid transparent;
+
+    flex: 1;
+    
+    padding: 10px 20px;
+
+    border-radius: var(--tabs-pill-radius);
+
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tabs-text-muted);
+
+    cursor: pointer;
+
+    transition: background-color var(--tab-transition), color var(--tab-transition), border-color var(--tab-transition), box-shadow var(--tab-transition);
+}
+
+/* --- */
+
+/* style for buttons */
+
+
+.tabs[data-variant='filled'] .tabs_list {
+    background-color: var(--tabs-bg-filled);
+    border-color: transparent;
+}
+
+/* Interactive button states styles */
+.tabs_trigger:hover:not(:disabled):not(.is_active) {
+    color: var(--tabs-text);
+}
+
+.tabs_trigger:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(51, 195, 240, 0.35);
+}
+
+.tabs_trigger:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+/* --- */
+
+/* Three design options for the active tab */
+.tabs[data-variant='solid'] .tabs_trigger.is_active {
+    background: var(--tabs-accent);
+    color: var(--tabs-accent-text);
+    font-weight: 600;
+}
+
+.tabs[data-variant='outline'] .tabs_trigger.is_active {
+    background: var(--tabs-bg);
+    border-color: var(--tabs-accent);
+    color: var(--tabs-accent);
+}
+
+.tabs[data-variant='filled'] .tabs_trigger.is_active {
+    background: #080a0f;
+
+    border-color: var(--tabs-accent);
+    color: var(--tabs-accent);
+}
+/* --- */
+
+
+/* --- */
+
+
+/* Bottom content card style */
+
+
+.tabs_panels {
+    background: var(--tabs-panel-bg);
+
+    border: 1px solid var(--tabs-border);
+    border-radius: var(--tabs-panel-radius);
+
+    padding: 24px;
+}
+
+/* Separate tab style */
+.tabs_panel {
+    display: none;
+}
+
+.tabs_panel.is_active {
+    display: block;
+
+    animation: tabFadeIn 0.5s ease;
+}
+
+.tabs_panel h3 {
+    font-size: 16px;
+    font-weight: 600;
+
+    color: var(--tabs-text);
+
+    margin-bottom: 8px;
+}
+
+.tabs_panel p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--tabs-text-muted);
+}
+/* --- */
+
+
+/* --- */
+
+
+
+@keyframes tabFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
