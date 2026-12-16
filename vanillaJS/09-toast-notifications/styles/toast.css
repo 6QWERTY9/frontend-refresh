@@ -121,6 +121,8 @@
     animation: toastIn var(--toast-transition-emergence) forwards;
 }
 
+.toast:not(:has(.toast_title)) { align-items: center; }
+
 .toast.is_leaving {
     animation: toastOut var(--toast-transition-smooth) forwards;
 }
@@ -321,6 +323,8 @@
         transform: scaleX(0);
     }
 }
+
+
 
 
 
