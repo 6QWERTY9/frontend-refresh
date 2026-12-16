@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="./styles/vars.css">
+    <link rel="stylesheet" href="./styles/reset.css">
+
+    <link rel="stylesheet" href="./styles/styles.css">
+
+    <script type="module" src="./js/main.js"></script>
+
+    <title>Tabs to accordion</title>
+</head>
+<body>
+    <main class="demo_grid">
+        <div class="demo_btns">
+            <button type="button">Success</button>
+            <button type="button">Error</button>
+            <button type="button">Warning</button>
+            <button type="button">Info</button>
+            <button type="button">Snackbar с Undo</button>
+            <button type="button">Очистить все</button>
+        </div>
+
+        <div class="toast_container">
+            <div class="toast" data-type="neutral" data-variant="dark" role="status" aria-live="polite" aria-atomic="true">
+                <div class="toast_body">
+                    <h3 class="toast_title">Черновик сохранён</h3>
+                    <span class="toast_message">Изменения автоматически сохранены в локальное хранилище.</span>
+                </div>
+                <button type="button" class="toast_close" aria-label="Закрыть уведомление">
+                    <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+                <div class="toast_progress" aria-hidden="true"></div>
+            </div>
+
+            <div class="toast" data-type="success" data-variant="dark" role="status" aria-live="polite" aria-atomic="true">
+                <span class="toast_icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <div class="toast_body">
+                    <h3 class="toast_title">Настройки применены</h3>
+                    <span class="toast_message">Ваш профиль успешно обновлён.</span>
+                </div>
+                <button type="button" class="toast_close" aria-label="Закрыть уведомление">
+                    <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+                <div class="toast_progress" aria-hidden="true"></div>
+            </div>
+
+            <div class="toast" data-type="info" data-variant="dark" role="status" aria-live="polite" aria-atomic="true">
+                <span class="toast_icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <div class="toast_body">
+                    <h3 class="toast_title">Доступно обновление</h3>
+                    <span class="toast_message">Версия 2.4 готова к установке.</span>
+                </div>
+                <button type="button" class="toast_close" aria-label="Закрыть уведомление">
+                    <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+                <div class="toast_progress" aria-hidden="true"></div>
+            </div>
+
+            <div class="toast" data-type="warning" data-variant="dark" role="status" aria-live="polite" aria-atomic="true">
+                <span class="toast_icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <div class="toast_body">
+                    <h3 class="toast_title">Нестабильное соединение</h3>
+                    <span class="toast_message">Некоторые данные могут загружаться с задержкой.</span>
+                </div>
+                <button type="button" class="toast_close" aria-label="Закрыть уведомление">
+                    <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+                <div class="toast_progress" aria-hidden="true"></div>
+            </div>
+
+            <div class="toast" data-type="error" data-variant="dark" role="alert" aria-live="assertive" aria-atomic="true">
+                <span class="toast_icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <div class="toast_body">
+                    <h3 class="toast_title">Ошибка отправки</h3>
+                    <span class="toast_message">Не удалось сохранить файл. Попробуйте ещё раз.</span>
+                </div>
+                <button type="button" class="toast_close" aria-label="Закрыть уведомление">
+                    <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+                <div class="toast_progress" aria-hidden="true"></div>
+            </div>
+
+            <div class="toast" data-type="neutral" data-variant="dark" role="status" aria-live="polite" aria-atomic="true">
+                <div class="toast_body">
+                    <span class="toast_message">Сообщение перемещено в корзину</span>
+                </div>
+                <div class="toast_actions">
+                    <button type="button" class="toast_action_btn">
+                        undo
+                    </button>
+                </div>
+                <div class="toast_progress" aria-hidden="true"></div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
