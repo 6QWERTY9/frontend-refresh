@@ -1,3 +1,265 @@
-.demo_panel {
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px;
+/* Demo page & sandbox layout */
+.demo_page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 150vh;
 }
+
+.demo_page h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #f4f4f5;
+}
+
+.demo_controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.demo_btn,
+.modal__action_btn {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #f4f4f5;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.demo_btn:hover,
+.modal__action_btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.demo_btn--primary,
+.modal__action_btn--primary {
+    background-color: #33c3f0;
+    border-color: #33c3f0;
+    color: #09111e;
+    font-weight: 600;
+}
+
+.demo_btn--primary:hover,
+.modal__action_btn--primary:hover {
+    background-color: #5cd0f5;
+    border-color: #5cd0f5;
+}
+
+/* Share Modal demo content */
+.share_modal__form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.share_modal__input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #0c0f16;
+    color: #f4f4f5;
+    transition: border-color 0.2s ease;
+}
+
+.share_modal__input:focus {
+    outline: none;
+    border-color: #33c3f0;
+}
+
+.share_modal__submit {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    background-color: #33c3f0;
+    color: #09111e;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.share_modal__submit:hover {
+    background-color: #5cd0f5;
+}
+
+.share_modal__section {
+    margin-bottom: 20px;
+}
+
+.share_modal__section:last-child {
+    margin-bottom: 0;
+}
+
+.share_modal__section_title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.share_modal__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.share_modal__item,
+.share_modal__general_card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.share_modal__general_card {
+    padding: 12px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.share_modal__avatar,
+.share_modal__general_icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(51, 195, 240, 0.14);
+    color: #33c3f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.share_modal__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.share_modal__name,
+.share_modal__general_title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #f4f4f5;
+}
+
+.share_modal__email,
+.share_modal__general_desc {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Custom role select */
+.role_select {
+    position: relative;
+}
+
+.role_select__trigger {
+    font: inherit;
+    font-size: 13px;
+    color: #cbd5e1;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.role_select__trigger:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.role_select__menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 10;
+    min-width: 130px;
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #181c28;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    display: none;
+}
+
+.role_select.is_open .role_select__menu {
+    display: block;
+}
+
+.role_select__option {
+    font-size: 13px;
+    color: #cbd5e1;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.role_select__option:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #f4f4f5;
+}
+
+/* Analytics Drawer demo content */
+.analytics_drawer__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.stat_card {
+    padding: 16px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat_card__label {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.stat_card__value {
+    font-size: 24px;
+    font-weight: 600;
+    color: #f4f4f5;
+}
+
+.stat_card__bar {
+    height: 4px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.stat_card__fill {
+    height: 100%;
+    background-color: #33c3f0;
+    border-radius: 999px;
+}
+
