@@ -16,84 +16,19 @@
     <title>Tabs to accordion</title>
 </head>
 <body>
-<main class="demo_panel">
-    <div class="demo_page">
-        <button type="button">Open Modal</button>
-        <button type="button">Open Drawer</button>
-    </div>
-
-    <div class="modal__overlay is_open">
-        <div class="modal__dialog" data-variant="drawer" data-position="right" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <header class="modal__header">
-                <h2 id="modal-title" class="modal__title">
-                    Share project
-                </h2>
-                <button type="button" class="modal__close" aria-label="Закрыть окно">
-                    <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-                </button>
-            </header>
-            <div class="modal__body">
-                <form class="share_modal__form">
-                    <input type="email" class="share_modal__input" aria-label="Email address" placeholder="Enter email...">
-                    <button type="submit" class="share_modal__submit">Invite</button>
-                </form>
-                <section class="share_modal__section">
-                    <h3 class="share_modal__section_title">
-                        People with access
-                    </h3>
-                    <ul class="share_modal__list">
-                        <li class="share_modal__item">
-                            <span class="share_modal__avatar" aria-hidden="true">
-                                AK
-                            </span>
-                            <div class="share_modal__info">
-                                <span class="share_modal__name">Alexey Kovalenko</span>
-                                <span class="share_modal__email">alexey@studio.dev</span>
-                            </div>
-
-                            <div class="role_select ">
-                                <button type="button" class="role_select__trigger" aria-haspopup="listbox" aria-expanded="false">Can edit</button>
-                                <ul class="role_select__menu" role="listbox">
-                                    <li class="role_select__option" role="option" tabindex="-1">Can edit</li>
-                                    <li class="role_select__option" role="option" tabindex="-1">Can view</li>
-                                    <li class="role_select__option" role="option" tabindex="-1">Remove</li>
-                                </ul>
-                            </div>
-                        </li>
-                    </ul>
-                </section>
-                <section class="share_modal__section">
-                    <h3 class="share_modal__section_title">
-                        General access
-                    </h3>
-
-                    <div class="share_modal__general_card">
-                        <span class="share_modal__general_icon" aria-hidden="true">
-                            🌐 
-                        </span>
-                        <div class="share_modal__info">
-                            <h4 class="share_modal__general_title">Anyone with the link</h4>
-                            <span class="share_modal__general_desc">Anyone on the internet with the link can view</span>
-                        </div>
-
-                        <div class="role_select ">
-                            <button type="button" class="role_select__trigger" aria-haspopup="listbox" aria-expanded="false">Can view</button>
-                            <ul class="role_select__menu" role="listbox">
-                                <li class="role_select__option" role="option" tabindex="-1">Restricted</li>
-                                <li class="role_select__option" role="option" tabindex="-1">Can view</li>
-                                <li class="role_select__option" role="option" tabindex="-1">Can edit</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-            </div>
-            <footer class="modal__footer">
-                <button class="modal__action_btn" type="button">Copy link</button>
-                <button class="modal__action_btn modal__action_btn--primaryn" type="button">Done</button>
-            </footer>
+    <main class="demo_page">
+        <h1>Modal & Drawer</h1>
+        <div class="demo_controls">
+            <button type="button" class="demo_btn demo_btn--primary">Open Modal</button>
+            <button type="button" class="demo_btn">Open Drawer</button>
         </div>
-    </div>
+        <p>
+            Scroll down or click any button above to test body scroll lock with scrollbar compensation,
+            keyboard focus trap (Tab / Shift + Tab), Escape key handling, and backdrop click protection.
+        </p>
+    </main>
 
-</main>
+    <script type="module" src="./js/main.js"></script>
 </body>
+
 </html>
