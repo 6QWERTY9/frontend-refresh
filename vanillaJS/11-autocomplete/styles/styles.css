@@ -1,0 +1,182 @@
+.autocomplete {
+    --ac-bg: rgba(18, 21, 30, 0.72);
+    --ac-bg-focus: rgba(24, 28, 40, 0.85);
+    --ac-dropdown-bg: rgba(15, 18, 26, 0.78);
+    --ac-blur: 14px;
+
+    --ac-border: rgba(255, 255, 255, 0.1);
+    --ac-border-focus: #33c3f0;
+    --ac-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    --ac-focus-ring: 0 0 0 3px rgba(51, 195, 240, 0.15);
+
+    --ac-text: #f4f4f5;
+    --ac-text-muted: #64748b;
+    --ac-option-hover: rgba(255, 255, 255, 0.07);
+    --ac-highlight-bg: rgba(51, 195, 240, 0.18);
+    --ac-highlight-text: #33c3f0;
+
+    --ac-width: 420px;
+    --ac-radius: 12px;
+    --ac-option-radius: 8px;
+    --ac-dropdown-max-h: 240px;
+    --ac-transition: 0.2s ease;
+
+    width: 100%;
+    max-width: var(--ac-width);
+    position: relative;
+}
+
+
+.autocomplete__field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 14px;
+
+    border-radius: var(--ac-radius);
+    border: 1px solid var(--ac-border);
+
+    background-color: var(--ac-bg);
+    backdrop-filter: blur(var(--ac-blur));
+}
+
+.autocomplete__field:focus-within {
+    background-color: var(--ac-bg-focus);
+    border-color: var(--ac-border-focus);
+
+    box-shadow: var(--ac-focus-ring);
+}
+
+.autocomplete__search_icon {
+    color: var(--ac-text-muted);
+}
+
+.autocomplete__search_icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.autocomplete__field:focus-within .autocomplete__search_icon {
+    color: var(--ac-border-focus);
+}
+
+.autocomplete__input {
+    flex: 1;
+    min-width: 0;
+
+    background: none;
+    border: none;
+    outline: none;
+
+    color: var(--ac-text);
+}
+
+.autocomplete__input::placeholder {
+    color: var(--ac-text-muted);
+}
+
+.autocomplete__clear {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--ac-text-muted);
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity var(--ac-transition), visibility var(--ac-transition);
+}
+.autocomplete__clear.is_visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.autocomplete__field:focus-within .autocomplete__clear.is_visible {
+    color: var(--ac-border-focus);
+}
+
+
+.autocomplete__dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+
+    max-height: var(--ac-dropdown-max-h);
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background-color: var(--ac-dropdown-bg);
+    backdrop-filter: blur(var(--ac-blur));
+
+    border: 1px solid var(--ac-border);
+    border-radius: var(--ac-radius);
+    padding: 6px;
+
+    box-shadow: var(--ac-shadow);
+
+    opacity: 0; 
+    visibility: hidden; 
+    pointer-events: none; 
+    transform: translateY(-6px);
+
+    transition: opacity var(--ac-transition), visibility var(--ac-transition), transform var(--ac-transition);
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.autocomplete.is_open .autocomplete__dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.autocomplete__option {
+    padding: 9px 12px;
+
+    border-radius: var(--ac-option-radius);
+
+    cursor: pointer;
+
+    transition: background-color var(--ac-transition);
+
+    flex-shrink: 0;
+    
+    color: var(--ac-text);
+}
+
+.autocomplete__option:hover, .autocomplete__option.is_active {
+    background-color: var(--ac-option-hover);
+}
+
+mark.autocomplete__highlight {
+    background: var(--ac-highlight-bg);
+
+    color: var(--ac-highlight-text);
+    font-weight: 600;
+
+    border-radius: 4px;
+}
+
+.autocomplete__status {
+    padding: 9px 12px;
+    text-align: center;
+    color: var(--ac-text-muted);
+    font-weight: 400;
+    font-size: 13px;
+}
