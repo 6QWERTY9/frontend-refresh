@@ -1,0 +1,89 @@
+/* Базовый фон страницы */
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+}
+
+main {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Обёртки секций */
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background-color: #111114;
+    border: 1px solid #27272a;
+    border-radius: 12px;
+}
+
+section h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #a1a1aa;
+}
+
+/* Поле ввода */
+section input[type="text"] {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+
+    background-color: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 8px;
+
+    color: #f4f4f5;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+section input[type="text"]:focus {
+    border-color: #7dd3fc;
+    box-shadow: 0 0 0 2px rgba(125, 211, 252, 0.2);
+}
+
+/* Тестовая кнопка генерации */
+#update-btn {
+    align-self: flex-start;
+    padding: 8px 14px;
+
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+
+    color: #e4e4e7;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#update-btn:hover {
+    background-color: #3f3f46;
+    border-color: #52525b;
+}
+
+#update-btn:active {
+    transform: scale(0.98);
+}
+
+#update-btn:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 2px;
+}

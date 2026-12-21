@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="./styles/vars.css">
+    <link rel="stylesheet" href="./styles/reset.css">
+
+    <link rel="stylesheet" href="./styles/copy-to-clipboard.css">
+
+    <link rel="stylesheet" href="./styles/styles.css">
+
+    <script type="module" src="./js/main.js"></script>
+
+    <title>Tabs to accordion</title>
+</head>
+<body>
+    <main class="demo_page">
+        <section>
+            <h3>1. Вариант text (промокод + обновление текста)</h3>
+            <div id="copy-text-container"></div>
+            <button type="button" id="update-btn" style="margin-top: 8px;">Сгенерировать новый код</button>
+        </section>
+
+        <section>
+            <h3>2. Вариант code (блок кода)</h3>
+            <div id="copy-code-container"></div>
+        </section>
+
+        <section>
+            <h3>3. Тест динамического геттера (из поля ввода)</h3>
+            <input type="text" id="dynamic-input" value="Начальный текст из инпута" style="width: 100%; margin-bottom: 8px;" />
+            <div id="copy-dynamic-container"></div>
+        </section>
+    </main>
+</body>
+
+</html>
