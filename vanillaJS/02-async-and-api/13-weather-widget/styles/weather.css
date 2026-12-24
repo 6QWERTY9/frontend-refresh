@@ -1,0 +1,241 @@
+/* 1. MAIN CARD CONTAINER & CSS VARIABLES */
+
+.weather_card {
+    --wc-width: 520px;
+    --wc-radius: 22px;
+    --wc-border-color: rgba(255, 255, 255, 0.18);
+
+    --wc-bg: linear-gradient(160deg, #1d4ed8 0%, #38bdf8 100%);
+    --wc-bg-glass: rgba(15, 23, 42, 0.28);
+
+    --wc-text: #ffffff;
+    --wc-muted: rgba(255, 255, 255, 0.78);
+
+    --wc-box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    --wc-transition: 0.6s ease;
+
+    position: relative;
+    width: 100%;
+    max-width: var(--wc-width);
+    padding: 22px;
+
+    border: 1px solid var(--wc-border-color);
+    border-radius: var(--wc-radius);
+    background: var(--wc-bg);
+    box-shadow: var(--wc-box-shadow);
+    color: var(--wc-text);
+
+    transition: background 0.8s ease;
+}
+
+/* 2. LAYERS (BACKGROUND SCENE & FOREGROUND CONTENT) */
+
+.weather_card__scene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.weather_card__status,
+.weather_card__body {
+    position: relative;
+    z-index: 2;
+}
+
+/* 3. SEARCH & AUTOCOMPLETE OVERRIDES */
+
+.weather_search {
+    position: relative;
+    z-index: 10;
+}
+
+.weather_card .autocomplete {
+    --ac-width: 80%;
+    --ac-bg: rgba(15, 23, 42, 0.28);
+    --ac-bg-focus: rgba(15, 23, 42, 0.44);
+    --ac-dropdown-bg: rgba(15, 23, 42, 0.58);
+    --ac-blur: 24px;
+
+    --ac-border: rgba(255, 255, 255, 0.18);
+    --ac-border-focus: rgba(255, 255, 255, 0.45);
+    --ac-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    --ac-focus-ring: 0 0 0 3px rgba(255, 255, 255, 0.14);
+
+    --ac-text: #ffffff;
+    --ac-text-muted: rgba(255, 255, 255, 0.65);
+    --ac-option-hover: rgba(255, 255, 255, 0.14);
+    --ac-highlight-bg: transparent;
+    --ac-highlight-text: #7dd3fc;
+
+    --ac-radius: 14px;
+    --ac-option-radius: 10px;
+    --ac-dropdown-max-h: 220px;
+}
+
+.weather_card .autocomplete__dropdown {
+    padding: 6px;
+    max-height: var(--ac-dropdown-max-h);
+    overflow-y: auto;
+}
+
+.weather_card .autocomplete__dropdown::-webkit-scrollbar {
+    width: 4px;
+}
+
+.weather_card .autocomplete__dropdown::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 8px;
+}
+
+.weather_card .autocomplete__dropdown::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+}
+
+.weather_card .autocomplete__dropdown::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+/* 4. CURRENT WEATHER (CITY, TEMPERATURE, CONDITION BADGE) */
+
+.weather_card__current {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.weather_card__city,
+.weather_card__temp,
+.weather_card__feels {
+    text-shadow: 0 2px 12px rgba(15, 23, 42, 0.35);
+}
+
+.weather_card__city {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.weather_card__region {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--wc-muted);
+}
+
+.weather_card__temp {
+    margin: 8px 0 6px;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.weather_card__feels {
+    font-size: 13px;
+    color: var(--wc-muted);
+}
+
+.weather_card__condition {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    align-self: flex-end;
+}
+
+.weather_card__desc {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+
+    background: var(--wc-bg-glass);
+    backdrop-filter: blur(10px);
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--wc-text);
+    white-space: nowrap;
+    user-select: none;
+}
+
+/* 5. SHARED GLASS CARD STYLES */
+
+.metric_card,
+.forecast_item {
+    border-radius: 14px;
+    background: var(--wc-bg-glass);
+    backdrop-filter: blur(10px);
+}
+
+/* 6. ADDITIONAL METRICS GRID (WIND, HUMIDITY, PRESSURE) */
+
+.weather_card__metric {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.metric_card {
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.metric_card__label {
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--wc-muted);
+}
+
+.metric_card__value {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* 7. WEATHER FORECAST (4-COLUMN GRID) */
+
+.forecast_list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.forecast_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.forecast_item__day {
+    text-transform: capitalize;
+}
+
+.forecast_item__icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* 8. DAYLIGHT ACCENT HIGHLIGHTS */
+
+.weather_card[data-weather="clear"][data-time="day"] .metric_card,
+.weather_card[data-weather="clear"][data-time="day"] .forecast_item,
+.weather_card[data-weather="clear"][data-time="morning"] .metric_card,
+.weather_card[data-weather="clear"][data-time="morning"] .forecast_item {
+    border-top-color: rgba(254, 240, 138, 0.35);
+    border-right-color: rgba(254, 240, 138, 0.25);
+}
+

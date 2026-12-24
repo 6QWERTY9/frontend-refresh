@@ -1,0 +1,104 @@
+/* 1. CLEAR SKY */
+
+.weather_card[data-weather="clear"] {
+    --wc-bg: linear-gradient(160deg, #0284c7 0%, #38bdf8 55%, #7dd3fc 100%);
+}
+
+.weather_card[data-weather="clear"][data-time="morning"] {
+    --wc-bg: linear-gradient(165deg, #0369a1 0%, #38bdf8 52%, #fbcfe8 84%, #fde68a 100%);
+}
+
+.weather_card[data-weather="clear"][data-time="evening"] {
+    --wc-bg: linear-gradient(165deg, #0f172a 0%, #1e1b4b 45%, #433860 76%, #92584a 100%);
+}
+
+.weather_card[data-weather="clear"][data-time="night"] {
+    --wc-bg: linear-gradient(160deg, #060913 0%, #0f172a 55%, #1e293b 100%);
+}
+
+/* 2. CLOUDY */
+
+.weather_card[data-weather="cloudy"] {
+    --wc-bg: linear-gradient(160deg, #334155 0%, #64748b 55%, #94a3b8 100%);
+}
+
+.weather_card[data-weather="cloudy"][data-time="morning"] {
+    --wc-bg: linear-gradient(165deg, #334155 0%, #64748b 55%, #e2a89b 100%);
+}
+
+.weather_card[data-weather="cloudy"][data-time="evening"] {
+    --wc-bg: linear-gradient(165deg, #1e1b4b 0%, #3f2e56 50%, #9a3412 100%);
+}
+
+.weather_card[data-weather="cloudy"][data-time="night"] {
+    --wc-bg: linear-gradient(160deg, #090d16 0%, #1e293b 60%, #334155 100%);
+}
+
+/* 3. FOG */
+
+.weather_card[data-weather="fog"] {
+    --wc-bg: linear-gradient(160deg, #475569 0%, #78869b 55%, #cbd5e1 100%);
+}
+
+.weather_card[data-weather="fog"][data-time="evening"] {
+    --wc-bg: linear-gradient(165deg, #1e293b 0%, #4c3b5c 60%, #7c5c6b 100%);
+}
+
+.weather_card[data-weather="fog"][data-time="night"] {
+    --wc-bg: linear-gradient(160deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+}
+
+/* 4. RAIN (LIGHT & HEAVY) */
+
+.weather_card[data-weather="light-rain"],
+.weather_card[data-weather="heavy-rain"] {
+    --wc-bg: linear-gradient(160deg, #1e293b 0%, #334155 55%, #475569 100%);
+}
+
+.weather_card[data-weather="light-rain"][data-time="evening"],
+.weather_card[data-weather="heavy-rain"][data-time="evening"] {
+    --wc-bg: linear-gradient(165deg, #17153b 0%, #2e236c 55%, #433d8b 100%);
+}
+
+.weather_card[data-weather="light-rain"][data-time="night"],
+.weather_card[data-weather="heavy-rain"][data-time="night"] {
+    --wc-bg: linear-gradient(160deg, #070b14 0%, #111827 60%, #1f2937 100%);
+}
+
+/* 5. STORM */
+
+.weather_card[data-weather="storm"] {
+    --wc-bg: linear-gradient(160deg, #0f0c29 0%, #302b63 55%, #24243e 100%);
+}
+
+/* 6. SNOW (LIGHT & HEAVY) */
+
+.weather_card[data-weather="light-snow"],
+.weather_card[data-weather="heavy-snow"] {
+    --wc-bg: linear-gradient(160deg, #1e293b 0%, #3b4d63 55%, #64748b 100%);
+}
+
+.weather_card[data-weather="light-snow"][data-time="morning"],
+.weather_card[data-weather="heavy-snow"][data-time="morning"] {
+    --wc-bg: linear-gradient(165deg, #1e293b 0%, #475569 55%, #cbd5e1 100%);
+}
+
+.weather_card[data-weather="light-snow"][data-time="evening"],
+.weather_card[data-weather="heavy-snow"][data-time="evening"] {
+    --wc-bg: linear-gradient(165deg, #1e1b4b 0%, #3b3363 55%, #704e6e 100%);
+}
+
+.weather_card[data-weather="light-snow"][data-time="night"],
+.weather_card[data-weather="heavy-snow"][data-time="night"] {
+    --wc-bg: linear-gradient(160deg, #0b1120 0%, #172033 60%, #263349 100%);
+}
+
+/* 7. CANVAS LAYER */
+
+.scene__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
