@@ -1,0 +1,376 @@
+
+/* 1. MAIN WIDGET CONTAINER & CSS VARIABLES */
+.converter_card {
+    /* Layout & geometry */
+    --cc-width: 680px;
+    --cc-radius: 22px;
+    --cc-gap: 16px;
+
+    /* Graphite glass & lens surfaces */
+    --cc-bg: linear-gradient(165deg, rgba(34, 36, 42, 0.88) 0%, rgba(20, 21, 25, 0.94) 100%);
+    --cc-surface: rgba(255, 255, 255, 0.04);
+    --cc-surface-hover: rgba(255, 255, 255, 0.075);
+    --cc-pill-active: rgba(255, 255, 255, 0.14);
+    --cc-tooltip-bg: rgba(15, 16, 20, 0.94);
+    --cc-blur: 20px;
+
+    /* Borders & specular lens highlights */
+    --cc-border: rgba(255, 255, 255, 0.09);
+    --cc-border-focus: rgba(255, 255, 255, 0.28);
+    --cc-lens-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --cc-surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --cc-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+
+    /* Typography & trend colors */
+    --cc-text: #f3f4f6;
+    --cc-muted: #9ca3af;
+    --cc-up: #22c55e;
+    --cc-up-bg: rgba(34, 197, 94, 0.12);
+    --cc-down: #ef4444;
+    --cc-down-bg: rgba(239, 68, 68, 0.12);
+
+    --cc-transition: 0.2s ease;
+
+
+    position: relative;
+    width: 100%;
+    max-width: var(--cc-width);
+    padding: 24px;
+
+    border: 1 solid var(--cc-border);
+    border-radius: var(--cc-radius);
+    background: var(--cc-bg);
+    backdrop-filter: blur(var(--cc-blur));
+    box-shadow: var(--cc-shadow), var(--cc-lens-highlight);
+
+    color: var(--cc-text);
+}
+
+/* 2. TOP CONVERSION ROW */
+.converter_row {
+    position: relative;
+    z-index: 10;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.currency_field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    height: 54px;
+
+    border: 1px solid var(--cc-border);
+    border-radius: 14px;
+
+    background: var(--cc-surface);
+    box-shadow: var(--cc-surface-highlight);
+
+    transition: border-color var(--cc-transition), background var(--cc-transition);
+}
+
+.currency_field:focus-within {
+    border-color: var(--cc-border-focus);
+    background: var(--cc-surface-hover);
+}
+
+.currency_field__input {
+    width: 100%;
+    min-width: 0;
+
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+
+    padding-left: 8px;
+}
+
+.currency_field__dropdown {
+    flex-shrink: 0;
+}
+
+.swap_btn {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    color: var(--cc-muted);
+    transition: background var(--cc-transition), color var(--cc-transition), border-color var(--cc-transition), transform 0.25s ease;
+}
+
+.swap_btn:hover {
+    background: var(--cc-surface);
+    border-color: var(--cc-border);
+    color: var(--cc-text);
+}
+
+.swap_btn .icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Dropdown overrides inside converter card */
+
+.converter_card .dropdown {
+    --dd-trigger-bg: transparent;
+    --dd-menu-bg: #22242a;
+    --dd-option-hover: rgba(255, 255, 255, 0.08);
+    --dd-option-selected: var(--cc-up-bg);
+    --dd-text-main-color: var(--cc-text);
+    --dd-text-muted: var(--cc-muted);
+    --dd-focus-ring: rgba(255, 255, 255, 0.35);
+    --dd-radius: 10px;
+
+    width: auto;
+}
+
+.converter_card .dropdown_trigger {
+    padding: 6px 10px;
+    font-size: 15px;
+    font-weight: 600;
+    gap: 6px;
+}
+
+.converter_card .dropdown_trigger:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.converter_card .dropdown_menu {
+    left: auto;
+    right: -14px;
+    min-width: 220px;
+    max-height: 240px;
+    border: 1px solid var(--cc-border);
+    box-shadow: var(--cc-lens-highlight), 0 18px 36px rgba(0, 0, 0, 0.55);
+}
+
+.converter_card .dropdown_menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.converter_card .dropdown_menu::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 6px;
+}
+
+.converter_card .dropdown_menu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+}
+
+/* 3. RATE SUMMARY & PERIOD PILLS */
+
+.rate_summary {
+    margin-top: 18px;
+}
+
+.rate_summary__source {
+    font-size: 12px;
+    color: var(--cc-muted);
+    margin-bottom: 4px;
+}
+
+.rate_summary__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 15px;
+}
+
+.rate_summary__text {
+    font-weight: 500;
+    color: var(--cc-muted);
+}
+
+.rate_summary__delta {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--cc-muted);
+}
+
+.rate_summary__delta[data-trend='up'] {
+    color: var(--cc-up);
+}
+
+.rate_summary__delta[data-trend='down'] {
+    color: var(--cc-down);
+}
+
+.period_tabs {
+    display: flex;
+    gap: 8px;
+    margin-top: var(--cc-gap);
+}
+
+.period_btn {
+    padding: 7px 14px;
+    border: 1px solid var(--cc-border);
+    border-radius: 10px;
+
+    background: var(--cc-surface);
+    box-shadow: var(--cc-surface-highlight);
+
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cc-muted);
+
+    transition: background var(--cc-transition), color var(--cc-transition), border-color var(--cc-transition);
+}
+
+.period_btn:hover {
+    background: var(--cc-surface-hover);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+/* 4. STATUS BANNER */
+
+.converter_status {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--cc-border);
+    border-radius: 10px;
+    font-size: 13px;
+    background: var(--cc-surface);
+    color: var(--cc-muted);
+}
+
+.converter_status[hidden] {
+    display: none;
+}
+
+.converter_status[data-state="error"] {
+    border-color: rgba(239, 68, 68, 0.25);
+    background: var(--cc-down-bg);
+    color: var(--cc-down);
+}
+
+/* 5. INTERACTIVE CANVAS CHART */
+
+.chart_wrap {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    margin-top: var(--cc-gap);
+}
+
+.rate_chart__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+.chart_tooltip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    pointer-events: none;
+
+    padding: 6px 10px;
+    border: 1px solid var(--cc-border);
+    border-radius: 8px;
+    background: var(--cc-tooltip-bg);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--cc-surface-highlight), 0 8px 20px rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    white-space: nowrap;
+    transform: translate(-50%, -115%);
+}
+
+.chart_tooltip[hidden] {
+    display: none;
+}
+
+.chart_tooltip__rate {
+    font-weight: 700;
+    color: var(--cc-text);
+}
+
+.chart_tooltip__date {
+    color: var(--cc-muted);
+    margin-top: 2px;
+}
+
+
+/* 6. POPULAR PAIRS STRIP (BOTTOM CARDS) */
+
+.pairs_list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: var(--cc-gap);
+}
+
+.pair_card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 12px;
+
+    border: 1px solid var(--cc-border);
+    border-radius: 12px;
+    background: var(--cc-surface);
+    box-shadow: var(--cc-surface-highlight);
+    text-align: left;
+    transition: border-color var(--cc-transition), background var(--cc-transition);
+}
+
+.pair_card:hover {
+    background: var(--cc-surface-hover);
+    border-color: var(--cc-border-focus);
+}
+
+.pair_card[aria-current="true"] {
+    border-color: rgba(34, 197, 94, 0.45);
+    background: var(--cc-up-bg);
+}
+
+.pair_card__head {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cc-muted);
+}
+
+.pair_card__value {
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--cc-text);
+}
+
+/* 7. RESPONSIVE ADAPTATION */
+
+@media (max-width: 640px) {
+    .converter_row {
+        grid-template-columns: 1fr;
+    }
+
+    .swap_btn {
+        justify-self: center;
+        transform: rotate(90deg);
+    }
+
+    .pairs_list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

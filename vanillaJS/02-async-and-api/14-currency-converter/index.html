@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="./styles/vars.css">
+    <link rel="stylesheet" href="./styles/reset.css">
+
+    <link rel="stylesheet" href="./styles/converter.css">
+
+    <link rel="stylesheet" href="./styles/styles.css">
+
+    <script type="module" src="./js/main.js"></script>
+
+    <title>Конвертер валют</title>
+</head>
+<body>
+    <main class="demo_page">
+        <div id="currency-converter">
+            <article class="converter_card">
+                <div class="converter_row">
+                    <div class="currency_field">
+                        <input
+                            class="currency_field__input"
+                            type="number"
+                            value="1"
+                            min="0"
+                            step="any"
+                            aria-label="Сумма в исходной валюте"
+                        >
+                        <div class="currency_field__dropdown" data-role="from-currency"></div>
+                    </div>
+                    <button type="button" class="swap_btn" aria-label="Поменять валюты местами" title="Поменять валюты местами">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                    </button>
+                    <div class="currency_field">
+                        <input
+                            class="currency_field__input"
+                            type="number"
+                            value="98.37"
+                            min="0"
+                            step="any"
+                            aria-label="Сумма в целевой валюте"
+                        >
+                        <div class="currency_field__dropdown" data-role="to-currency"></div>
+                    </div>
+                </div>
+
+                <div class="rate_summary">
+                    <div class="rate_summary__source">ЦБ РФ</div>
+                    <div class="rate_summary__line">
+                        <span class="rate_summary__text">1 Доллар США = 98,37 Российского рубля</span>
+                        <span class="rate_summary__delta" data-trend="up">↑ 2,26 ₽ · 2,36% за месяц</span>
+                    </div>
+                </div>
+
+                <div class="period_tabs" role="group" aria-label="Период графика">
+                    <button class="period_btn" type="button" data-period="week" aria-pressed="false">Неделя</button>
+                    <button class="period_btn" type="button" data-period="month" aria-pressed="true">Месяц</button>
+                    <button class="period_btn" type="button" data-period="year" aria-pressed="false">Год</button>
+                </div>
+
+                <div class="converter_status" role="status" aria-live="polite" hidden></div>
+
+                <div class="chart_wrap">
+                    <canvas class="rate_chart__canvas"></canvas>
+                    <div class="chart_tooltip" hidden>
+                        <div class="chart_tooltip__rate">98,37</div>
+                        <div class="chart_tooltip__date">13 нояб.</div>
+                    </div>
+                </div>
+
+                <ul class="pairs_list">
+                    <li>
+                        <button class="pair_card" type="button" aria-current="true">
+                            <span class="pair_card__head">🇺🇸 USD / RUB</span>
+                            <span class="pair_card__value">98,37</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="pair_card" type="button">
+                            <span class="pair_card__head">🇪🇺 EUR / RUB</span>
+                            <span class="pair_card__value">104,29</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="pair_card" type="button">
+                            <span class="pair_card__head">🇨🇳 CNY / RUB</span>
+                            <span class="pair_card__value">13,60</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="pair_card" type="button">
+                            <span class="pair_card__head">🇰🇿 KZT / RUB</span>
+                            <span class="pair_card__value">0,1987</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="pair_card" type="button">
+                            <span class="pair_card__head">🇹🇷 TRY / RUB</span>
+                            <span class="pair_card__value">2,86</span>
+                        </button>
+                    </li>
+                </ul>
+            </article>
+        </div>
+    </main>
+</body>
+
+</html>
