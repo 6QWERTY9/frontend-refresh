@@ -1,9 +1,8 @@
 // SVG-иконка стрелки для кнопки-триггера и общий реестр открытых экземпляров для автозакрытия соседних списков
-const ARROW_ICON_SVG = `<svg class="dropdown_arrow_icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`
+const ARROW_ICON_SVG = `<svg class="dropdown_arrow_icon" aria-hidden="true" focusable="false" xmlns="http://w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
 const openInstances = new Set();
 
-
-/** @type {import('./types').CreateDropdown} */
+/** @type {import('./types.js').CreateDropdown} */
 export const createDropdown = (container, config) => {
     if (!container) return;
 
@@ -22,9 +21,9 @@ export const createDropdown = (container, config) => {
 
     if (Array.isArray(defaultValue)) {
         if (multiple) {
-            defaultValue.forEach(val => {
-                selectedValues.add(val)
-            })
+            defaultValue.forEach((val) => {
+                selectedValues.add(val);
+            });
         } else if (defaultValue.length > 0) {
             selectedValues.add(defaultValue[0]);
         }
@@ -53,11 +52,11 @@ export const createDropdown = (container, config) => {
             avatar.classList.add('dropdown_avatar');
             avatar.src = option.avatar;
             avatar.alt = '';
-            dropdownPrefix.append(avatar)
+            dropdownPrefix.append(avatar);
         }
 
         return dropdownPrefix;
-    }
+    };
 
     container.innerHTML = '';
 
@@ -65,7 +64,6 @@ export const createDropdown = (container, config) => {
     const rootEl = document.createElement('div');
     rootEl.classList.add('dropdown');
 
-    /*собираем dropdown prefix */
     const triggerEl = document.createElement('div');
     triggerEl.classList.add('dropdown_trigger');
     triggerEl.setAttribute('tabindex', '0');
@@ -81,8 +79,7 @@ export const createDropdown = (container, config) => {
 
     triggerEl.append(valueEl, arrowEl);
 
-
-    /* Собираем dropdown_menu */
+    // Собираем dropdown_menu
     const menuEl = document.createElement('div');
     menuEl.classList.add('dropdown_menu');
     menuEl.setAttribute('role', 'listbox');
@@ -91,7 +88,7 @@ export const createDropdown = (container, config) => {
     const optionElements = [];
     const fragment = document.createDocumentFragment();
 
-    options.forEach((option, index) => {
+    options.forEach((option) => {
         const optionEl = document.createElement('div');
         optionEl.classList.add('dropdown_option');
         optionEl.setAttribute('role', 'option');
@@ -129,7 +126,7 @@ export const createDropdown = (container, config) => {
     // Синхронизирует классы, ARIA-атрибуты, текст и префикс триггера с текущим состоянием компонента
     const render = () => {
         rootEl.classList.toggle('is_open', isOpen);
-        triggerEl.setAttribute('aria-expanded', String(isOpen))
+        triggerEl.setAttribute('aria-expanded', String(isOpen));
 
         triggerEl.querySelector('.dropdown_prefix')?.remove();
 
@@ -142,14 +139,14 @@ export const createDropdown = (container, config) => {
             valueEl.classList.remove('is_placeholder');
 
             if (multiple) {
-                valueEl.textContent = selectedOptions.map(opt => opt.label).join(', ')
+                valueEl.textContent = selectedOptions.map((opt) => opt.label).join(', ');
             } else {
-                valueEl.textContent = selectedOptions[0].label;
+                valueEl.textContent = selectedOptions[0].triggerLabel ?? selectedOptions[0].label;
 
                 const prefixEl = createPrefix(selectedOptions[0]);
 
                 if (prefixEl) {
-                    triggerEl.prepend(prefixEl)
+                    triggerEl.prepend(prefixEl);
                 }
             }
         }
@@ -164,9 +161,9 @@ export const createDropdown = (container, config) => {
             optionEl.classList.toggle('is_focused', isFocused);
 
             if (isFocused) optionEl.scrollIntoView({ block: 'nearest' });
-        })
-    }
-    
+        });
+    };
+
     // Закрывает выпадающий список
     const closeDropdown = () => {
         if (!isOpen) return;
@@ -174,9 +171,9 @@ export const createDropdown = (container, config) => {
         isOpen = false;
         focusedIndex = -1;
 
-        openInstances.delete(closeDropdown)
+        openInstances.delete(closeDropdown);
         render();
-    }
+    };
 
     // Закрывает все остальные открытые дропдауны на странице
     const openDropdown = () => {
@@ -193,7 +190,7 @@ export const createDropdown = (container, config) => {
 
         focusedIndex = curr >= 0 ? curr : 0;
         render();
-    }
+    };
 
     // Обрабатывает выбор пункта: переключает галочку в мультивыборе или фиксирует значение с закрытием списка в одиночном режиме и вызывает колбэк onChange
     const selectOption = (index) => {
@@ -206,24 +203,22 @@ export const createDropdown = (container, config) => {
                 selectedValues.delete(option.value);
             } else {
                 selectedValues.add(option.value);
-                
             }
             render();
 
             if (typeof onChange === 'function') {
-                onChange(options.filter((opt) => selectedValues.has(opt.value)))
+                onChange(options.filter((opt) => selectedValues.has(opt.value)));
             }
         } else {
-            selectedValues.clear()
+            selectedValues.clear();
             selectedValues.add(option.value);
             closeDropdown();
 
             if (typeof onChange === 'function') {
-                onChange(option)
+                onChange(option);
             }
         }
-
-    }
+    };
 
     // Навешиваем обработчики мыши: переключение по клику на триггер, делегирование выбора опции и закрытие при клике вне компонента
     triggerEl.addEventListener('click', () => {
@@ -233,7 +228,6 @@ export const createDropdown = (container, config) => {
             openDropdown();
         }
     });
-
 
     menuEl.addEventListener('click', (event) => {
         if (!(event.target instanceof Element)) return;
@@ -247,9 +241,13 @@ export const createDropdown = (container, config) => {
         if (index !== -1) selectOption(index);
     });
 
-    document.addEventListener('click', (event) => {
-        if (isOpen && event.target instanceof Node && !rootEl.contains(event.target))  closeDropdown();
-    });
+    const onDocumentClick = (event) => {
+        if (isOpen && event.target instanceof Node && !rootEl.contains(event.target)) {
+            closeDropdown();
+        }
+    };
+
+    document.addEventListener('click', onDocumentClick);
 
     // Обеспечиваем полную навигацию с клавиатуры: перемещение по пунктам стрелками, выбор через Enter/Space и закрытие по Escape/Tab
     triggerEl.addEventListener('keydown', (event) => {
@@ -299,7 +297,26 @@ export const createDropdown = (container, config) => {
         }
     });
 
+    // Программная смена выбранного значения без повторного вызова onChange
+    const setValue = (newValue) => {
+        selectedValues.clear();
+
+        if (typeof newValue === 'string') {
+            selectedValues.add(newValue);
+        }
+
+        render();
+    };
+
+    // Очистка глобального слушателя и удаление элемента из DOM
+    const destroy = () => {
+        closeDropdown();
+        document.removeEventListener('click', onDocumentClick);
+        rootEl.remove();
+    };
+
     // Выполняем первичную отрисовку компонента при инициализации
     render();
-}
 
+    return { setValue, destroy };
+};
