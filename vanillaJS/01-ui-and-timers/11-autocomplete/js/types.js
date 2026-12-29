@@ -6,6 +6,7 @@
     * @property {AutocompleteItem[]} [items=[]]
     * @property {(query: string) => Promise<AutocompleteItem[]>} [onSearch]
     * @property {(item: AutocompleteItem) => void} [onSelect]
+    * @property {(() => void) | null} [onClear]
     * @property {string} [placeholder='']
     * @property {number} [debounceDelay=300]
     * @property {number} [minChars=1]

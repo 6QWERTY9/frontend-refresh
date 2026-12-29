@@ -1,0 +1,187 @@
+body {
+    background-color: var(--bg-page);
+
+    color: var(--text-primary);
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-subtle);
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    height: 72px;
+}
+
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+
+    flex-shrink: 0;
+
+    transition: opacity var(--transition);
+}
+.logo:hover {
+    opacity: 0.85;
+}
+
+.logo__icon {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 10px;
+
+    background: var(--accent);
+    color: #fff;
+    font-size: 18px;
+}
+
+
+.search_box {
+    position: relative;
+    flex: 1;
+    max-width: 520px;
+}
+
+/* Адаптация переиспользуемого autocomplete под стилистику КиноКаталога */
+.search_box .autocomplete {
+    --ac-width: 100%;
+    --ac-bg: var(--bg-surface);
+    --ac-bg-focus: var(--bg-surface-hover);
+    --ac-dropdown-bg: var(--bg-surface);
+    --ac-border: var(--border-subtle);
+    --ac-border-focus: var(--accent);
+    --ac-focus-ring: 0 0 0 3px var(--accent-ring);
+    --ac-shadow: var(--shadow-modal);
+    --ac-text: var(--text-primary);
+    --ac-text-muted: var(--text-secondary);
+    --ac-option-hover: var(--bg-surface-hover);
+    --ac-highlight-bg: rgba(255, 85, 0, 0.18);
+    --ac-highlight-text: var(--accent);
+    --ac-radius: var(--radius-card);
+    --ac-option-radius: var(--radius-sm);
+    --ac-transition: var(--transition);
+}
+
+.search_box .autocomplete__field {
+    border-radius: var(--radius-pill);
+    padding: 10px 16px;
+}
+
+
+.nav_tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    padding: 4px;
+
+    border-radius: var(--radius-pill);
+
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle); 
+    flex-shrink: 0;
+}
+
+.nav_tab {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+    padding: 9px 16px;
+
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    font-weight: 400;
+
+    transition: background var(--transition), color var(--transition);
+}
+
+.nav_tab:hover {
+    color: var(--text-primary);
+}
+.nav_tab[aria-pressed="true"] {
+    background: var(--bg-surface-hover); 
+    color: var(--text-primary);
+}
+
+.nav_tab__badge {
+    padding: 1px 7px; 
+    border-radius: var(--radius-pill); 
+    background: var(--accent); 
+    color: #fff; 
+    font-size: 12px; 
+    font-weight: 600; 
+    line-height: 1.4;
+}
+
+.footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border-subtle);
+    padding: 24px 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .header__inner {
+        flex-wrap: wrap;
+        height: auto; 
+        padding: 12px 0; 
+        gap: 12px;
+    }
+    .search_box {
+        order: 3;
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+}

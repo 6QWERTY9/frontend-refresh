@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КиноКаталог — Поисковик фильмов с Избранным</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles/reset.css">
+    <link rel="stylesheet" href="./styles/vars.css">
+    <link rel="stylesheet" href="./styles/styles.css">
+    <link rel="stylesheet" href="./styles/autocomplete.css">
+    <link rel="stylesheet" href="./styles/dropdown.css">
+    <link rel="stylesheet" href="./styles/movies.css">
+    <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <button class="logo" type="button" data-role="logo">
+                <span class="logo__icon" aria-hidden="true">▶</span>
+                <span>КиноКаталог</span>
+            </button>
+
+            <!-- Контейнер, куда JS смонтирует переиспользуемый компонент autocomplete -->
+            <div class="search_box" data-role="movie-search"></div>
+
+            <nav class="nav_tabs" aria-label="Разделы каталога">
+                <button class="nav_tab" type="button" data-tab="catalog" aria-pressed="true">
+                    Каталог
+                </button>
+                <button class="nav_tab" type="button" data-tab="favorites" aria-pressed="false">
+                    <span>Избранное</span>
+                    <span class="nav_tab__badge" data-role="fav-count">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Основной контент: чипы жанров, заголовок с сортировкой, статус и сетка карточек -->
+    <main class="main container">
+        <div class="genres_bar" role="group" aria-label="Фильтр по жанрам">
+            <button class="genre_chip" type="button" data-genre="all" aria-pressed="true">Все</button>
+            <button class="genre_chip" type="button" data-genre="фантастика" aria-pressed="false">Фантастика</button>
+            <button class="genre_chip" type="button" data-genre="драма" aria-pressed="false">Драма</button>
+            <button class="genre_chip" type="button" data-genre="триллер" aria-pressed="false">Триллер</button>
+            <button class="genre_chip" type="button" data-genre="комедия" aria-pressed="false">Комедия</button>
+            <button class="genre_chip" type="button" data-genre="боевик" aria-pressed="false">Боевик</button>
+            <button class="genre_chip" type="button" data-genre="детектив" aria-pressed="false">Детектив</button>
+            <button class="genre_chip" type="button" data-genre="мультфильм" aria-pressed="false">Мультфильм</button>
+        </div>
+
+        <div class="section_head">
+            <h1 class="section_head__title" data-role="section-title">Популярные фильмы</h1>
+
+            <div class="section_head__controls">
+                <span class="section_head__count" data-role="section-count">3 фильма</span>
+                <!-- Контейнер, куда JS смонтирует кастомный dropdown сортировки -->
+                <div class="sort_dropdown" data-role="sort-dropdown"></div>
+            </div>
+        </div>
+
+        <div class="catalog_status" role="status" aria-live="polite" hidden></div>
+
+        
+        <ul class="movies_grid" data-role="movies-grid"></ul>
+        <div class="scroll_sentinel" data-role="scroll-sentinel" aria-hidden="true"></div>
+
+        
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <span>КиноКаталог — учебный проект на чистом JS</span>
+            <span>Данные: Kinopoisk Unofficial API</span>
+        </div>
+    </footer>
+
+    <!-- 3. Модальное окно детального просмотра (нативный HTML <dialog>) -->
+    <dialog class="movie_modal" data-role="movie-modal">
+        <div class="movie_modal__content">
+            <button class="movie_modal__close" type="button" data-role="modal-close" aria-label="Закрыть">✕</button>
+            <div class="movie_modal__body" data-role="modal-body">
+                <!-- Временная разметка внутри модалки для проверки CSS; позже перенесём рендер в JS -->
+                <div class="movie_modal__poster_wrap">
+                    <div class="movie_modal__poster" style="background: linear-gradient(135deg, #2b3245, #181c26);"></div>
+                </div>
+                <div class="movie_modal__info">
+                    <h2 class="movie_modal__title">Дюна: Часть вторая</h2>
+                    <p class="movie_modal__subtitle">Dune: Part Two · 2024 · 166 мин · США</p>
+                    <div class="movie_modal__badges">
+                        <span class="movie_card__rating movie_card__rating--inline">8.6</span>
+                        <span class="movie_modal__tag">Фантастика</span>
+                        <span class="movie_modal__tag">Боевик</span>
+                        <span class="movie_modal__tag">Драма</span>
+                    </div>
+                    <p class="movie_modal__desc">
+                        Герцог Пол Атрейдес присоединяется к фрименам, чтобы стать Муад'Дибом, одновременно пытаясь остановить наступление войны.
+                    </p>
+                    <div class="movie_modal__actions">
+                        <button class="movie_modal__fav_btn" type="button" aria-pressed="false">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                            </svg>
+                            <span>Добавить в избранное</span>
+                        </button>
+                        <a class="movie_modal__link" href="https://kinopoisk.ru" target="_blank" rel="noopener noreferrer">
+                            Смотреть на Кинопоиске ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+</body>
+</html>
+

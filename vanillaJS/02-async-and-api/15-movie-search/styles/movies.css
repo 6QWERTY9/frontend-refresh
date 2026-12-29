@@ -1,0 +1,464 @@
+
+.main {
+    flex: 1;
+    width: 100%;
+    padding-top: 28px;
+    padding-bottom: 56px;
+}
+
+.genres_bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 24px;
+    scrollbar-width: none;
+}
+
+.genres_bar::-webkit-scrollbar {
+    display: none;
+}
+
+.genre_chip {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 14px;
+    white-space: nowrap;
+    transition: all var(--transition);
+}
+
+.genre_chip:hover {
+    background: var(--bg-surface-hover);
+    color: var(--text-primary);
+}
+
+.genre_chip[aria-pressed="true"] {
+    background: var(--text-primary);
+    color: var(--text-inverse);
+    border-color: var(--text-primary);
+    font-weight: 600;
+}
+
+.section_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.section_head__title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.section_head__controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+/* Адаптация переиспользуемого dropdown под стилистику КиноКаталога */
+.sort_dropdown .dropdown {
+    --dd-trigger-bg: var(--bg-surface);
+    --dd-menu-bg: var(--bg-surface);
+    --dd-option-hover: var(--bg-surface-hover);
+    --dd-option-selected: rgba(255, 85, 0, 0.16);
+    --dd-text-main-color: var(--text-primary);
+    --dd-text-muted: var(--text-secondary);
+    --dd-focus-ring: var(--accent);
+    --dd-radius: var(--radius-card);
+    --dd-transition: var(--transition);
+
+    width: 100%;
+}
+
+.sort_dropdown .dropdown_trigger {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border-color: var(--border-subtle);
+}
+
+.sort_dropdown .dropdown_trigger:hover {
+    background: var(--bg-surface-hover);
+}
+
+.sort_dropdown .dropdown_trigger:focus-visible,
+.sort_dropdown .dropdown.is_open .dropdown_trigger {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.sort_dropdown .dropdown_menu {
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-modal);
+    padding: 6px;
+}
+
+.sort_dropdown .dropdown_option.is_selected:not(:has(.dropdown_checkbox)) {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+
+
+.section_head__count {
+    font-size: 14px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.sort_dropdown {
+    min-width: 190px;
+}
+
+.catalog_status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    padding: 64px 20px;
+    border-radius: var(--radius-card);
+
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+.catalog_status[data-state="error"] {
+    color: #e45757;
+}
+
+.movies_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+    gap: 24px 20px;
+}
+
+.movie_card {
+    cursor: pointer;
+    transition: transform var(--transition);
+}
+
+.movie_card:hover {
+    transform: translateY(-4px);
+}
+
+.movie_card__poster_wrap {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-card);
+}
+
+.movie_card__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.movie_card:hover .movie_card__poster {
+    transform: scale(1.04);
+}
+
+.movie_card__rating {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+
+    padding: 3px 8px;
+
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #fff;
+
+    background: var(--rating-high);
+}
+
+.movie_card__rating--mid {
+    background: var(--rating-mid);
+}
+
+.movie_card__rating--inline {
+    position: static;
+}
+
+.movie_card__fav {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-overlay);
+    backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    transition: transform var(--transition), background var(--transition), color var(--transition);
+}
+
+.movie_card__fav:hover {
+    transform: scale(1.1);
+    background: var(--bg-page);
+}
+
+.movie_card__fav[aria-pressed="true"] {
+    color: var(--fav-active);
+}
+
+.movie_card__fav[aria-pressed="true"] svg {
+    fill: currentColor;
+}
+
+.movie_card__title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.movie_card__meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Модальное окно детального просмотра */
+.movie_modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(780px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    border-radius: var(--radius-modal);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-modal);
+}
+
+
+.movie_modal:not([open]) {
+    display: none;
+}
+
+.movie_modal::backdrop {
+    background: var(--bg-backdrop);
+    backdrop-filter: blur(6px);
+}
+
+.movie_modal__content {
+    position: relative;
+    padding: 28px;
+}
+
+.movie_modal__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+    background: var(--bg-surface-hover);
+    color: var(--text-secondary);
+
+    display: grid;
+    place-items: center;
+    transition: color var(--transition), background var(--transition);
+}
+
+.movie_modal__close:hover {
+    color: var(--text-primary);
+    background: var(--border-strong);
+}
+
+.movie_modal__body {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.movie_modal__poster_wrap {
+    aspect-ratio: 2 / 3;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--bg-page);
+}
+
+.movie_modal__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.movie_modal__title {
+    font-size: 24px;
+    font-weight: 700;
+    padding-right: 36px;
+    margin-bottom: 6px;
+}
+
+.movie_modal__subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+}
+
+.movie_modal__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.movie_modal__tag {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface-hover);
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.movie_modal__desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin-bottom: 22px;
+}
+
+.movie_modal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.movie_modal__fav_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 22px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 8px 20px rgba(255, 85, 0, 0.25);
+    transition: background var(--transition), box-shadow var(--transition);
+}
+
+.movie_modal__fav_btn:hover {
+    background: var(--accent-hover);
+}
+
+.movie_modal__fav_btn[aria-pressed="true"] {
+    background: var(--bg-surface-hover);
+    border: 1px solid var(--border-strong);
+    box-shadow: none;
+}
+
+.movie_modal__fav_btn[aria-pressed="true"] svg {
+    color: var(--fav-active);
+    fill: currentColor;
+}
+
+.movie_modal__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 12px 20px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface-hover);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.movie_modal__link:hover {
+    background: var(--border-strong);
+}
+
+/* Адаптация переиспользуемого autocomplete под стилистику КиноКаталога */
+.search_box .autocomplete {
+    --ac-width: 100%;
+    --ac-bg: var(--bg-surface);
+    --ac-bg-focus: var(--bg-surface-hover);
+    --ac-dropdown-bg: var(--bg-surface);
+    --ac-border: var(--border-subtle);
+    --ac-border-focus: var(--accent);
+    --ac-focus-ring: 0 0 0 3px var(--accent-ring);
+    --ac-shadow: var(--shadow-modal);
+    --ac-text: var(--text-primary);
+    --ac-text-muted: var(--text-secondary);
+    --ac-option-hover: var(--bg-surface-hover);
+    --ac-highlight-bg: rgba(255, 85, 0, 0.18);
+    --ac-highlight-text: var(--accent);
+    --ac-radius: var(--radius-card);
+    --ac-option-radius: var(--radius-sm);
+    --ac-transition: var(--transition);
+}
+
+.search_box .autocomplete__field {
+    border-radius: var(--radius-pill);
+    padding: 10px 16px;
+}
+
+@media (max-width: 700px) {
+    .movies_grid {
+        grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+        gap: 18px 14px;
+    }
+
+    .movie_modal__content {
+        padding: 20px;
+    }
+
+    .movie_modal__body {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .movie_modal__poster_wrap {
+        max-width: 210px;
+        margin: 0 auto;
+    }
+}
+
+
+

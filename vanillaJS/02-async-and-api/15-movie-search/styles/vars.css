@@ -1,0 +1,34 @@
+:root {
+    --bg-page: #0d0f14;
+    --bg-surface: #161922;
+    --bg-surface-hover: #1f2430;
+    --bg-glass: rgba(13, 15, 20, 0.84);
+    --bg-overlay: rgba(13, 15, 20, 0.65);
+    --bg-backdrop: rgba(5, 7, 10, 0.78);
+
+    /* Акценты и статусы */
+    --accent: #ff5500;
+    --accent-hover: #ff6b21;
+    --accent-ring: rgba(255, 85, 0, 0.22);
+    --rating-high: #3bb33b;
+    --rating-mid: #6b7280;
+    --fav-active: #ff3b5c;
+
+    /* Текст */
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-inverse: #0d0f14;
+
+    /* Границы и тени */
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.35);
+    --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
+
+    /* Скругления и переходы */
+    --radius-sm: 8px;
+    --radius-card: 14px;
+    --radius-modal: 20px;
+    --radius-pill: 999px;
+    --transition: 0.22s ease;
+}
